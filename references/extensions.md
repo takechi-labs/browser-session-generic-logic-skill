@@ -43,4 +43,4 @@ Chromium と Chrome for Testing では、`CHROME_LOAD_EXTENSIONS` に拡張の�
 
 ## 道具
 
-答え方2：`CHROME_LOAD_EXTENSIONS=<フォルダ>,<フォルダ> <skill-dir>/scripts/launch_profile.sh`。
+答え方2：`CHROME_LOAD_EXTENSIONS=<フォルダ>,<フォルダ> <skill-dir>/scripts/launch_profile.sh "<プロファイルのフォルダ名>"`。

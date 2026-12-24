@@ -36,23 +36,15 @@ winget install --id Python.Python.3.14 --exact
 
 1. [Claude in Chrome の手順](https://code.claude.com/docs/en/chrome)に沿って、Claude CodeとChromeをつなぐ。
 2. 自動操作に使う専用のプロファイルを、Claude のアカウントごとに1つ決め、そのプロファイルに拡張を入れて、そのアカウントでサインインする。拡張は、Claude Code（Claude Desktop）と同じ Claude アカウントと組織でサインインしていないとつながらない。同じアカウントの拡張を、2つのプロファイルに入れない。Claude のアカウントが1つなら、拡張を入れるプロファイルも1つでよい。
-3. 拡張の入り先を確かめる。★が付いた行が操作の対象で、終了コードが0なら正常。拡張を2つ以上のプロファイルに入れたときは、次の「プロファイルとChromeの場所を指定する」で対象を決めてから確かめる。
+3. 拡張の入り先を確かめる。使うプロファイルのフォルダ名（出力の左端）を渡し、その行に★が付いて「Claude拡張が入っています」と出れば正常。名前を渡さなければ、一覧だけが出る。
 
    ```bash
-   scripts/check_profiles.sh
+   scripts/check_profiles.sh "Profile 3"
    ```
 
 ### プロファイルとChromeの場所を指定する
 
-`.env.example` のキーを、プロジェクトのフォルダ直下（Claude Code を起動するフォルダ）の `.env` に足し、そのプロジェクトで使う Claude アカウントの拡張を入れたプロファイルのフォルダ名を書く。フォルダ名は `check_profiles.sh` の出力の左端に出る。キーの中身は `.env.example` のコメントにある。`.env` はプロジェクトのスキルで共有する。拡張を `Default` だけに入れたときは、書かなくてよい。拡張を2つ以上のプロファイルに入れたときは、必ず書く。
-
-1つのプロジェクトで複数の Claude アカウントを使うときは、それぞれのアカウントのメールアドレスとプロファイルを `=` でつないで、カンマで区切り、値全体を `"` で囲んで書く。項目ごとに `"` で囲まない（`"a@example.com=Profile 12","b@example.com=Profile 9"`）。python-dotenv や Node の dotenv など、ほかの道具が `.env` を正しく読めなくなる。カンマと `=` の前後の空白は、あっても無くてもよい。
-
-```
-CHROME_PROFILE_DIR="a@example.com=Profile 12, b@example.com=Profile 9"
-```
-
-`launch_profile.sh` を引数なしで実行すると、今の Claude Code のアカウントのプロファイルだけを起動する。今のアカウントは、Claude Desktop では環境変数 `CLAUDE_CODE_USER_EMAIL`、ターミナルの `claude` では `claude auth status` の `email` で決まる。Claude Desktop で `CLAUDE_CODE_USER_EMAIL` が無いときは、`claude auth status` を読まず（ターミナルの `claude` と別のアカウントのことがあるため）、すべて起動する。今のアカウントが読めないときや、対応が書いてないときは、書いたプロファイルをすべて起動する。つながるのは、そのときの Claude Code と同じアカウントでサインインした拡張だけ。メールアドレスを省いて `"Profile 12, Profile 9"` と書いてもよく、そのときはすべて起動する。
+使うプロファイルは、設定ファイルに書かず、頼むときに会話で伝える。フォルダ名（`Profile 3` など）のほか、Chrome に出る表示名やメールアドレスでもよい。伝えなければ、Claude が一覧を見せて聞く。アプリケーションスキルが使うプロファイルを決めているときは、伝えなくてよい。
 
 Chromeやフォルダの場所が既定と違うときは、次の環境変数を設定する。設定しなければ既定を使う。
 
@@ -95,6 +87,6 @@ Claudeに1つのサイトから2つ以上のファイルを落とさせるとき
 主に、アプリケーションスキルから呼ばれる。
 直接頼むときも、`/browser-session-generic-logic-skill` で名前を指名する。指名しないと、このスキルは読み込まれない。
 
-- 「/browser-session-generic-logic-skill このページを実際に開いて確かめて <URL>」
-- 「/browser-session-generic-logic-skill ログインが要るこのページを読んで <URL>」
-- 「/browser-session-generic-logic-skill Chromeにつながらない」
+- 「/browser-session-generic-logic-skill Profile 3 で、このページを実際に開いて確かめて <URL>」
+- 「/browser-session-generic-logic-skill Profile 3 で、ログインが要るこのページを読んで <URL>」
+- 「/browser-session-generic-logic-skill Profile 3 の Chrome につながらない」
